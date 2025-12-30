@@ -114,3 +114,4 @@ export function DigitalDateClockComponent(props: DigitalDateClockContainerProps)
 // OUDE, ONGEBRUIKTE FUNCTIE VERWIJDERD:
 // function formatTijd(date: Date): string { ... }
 
+

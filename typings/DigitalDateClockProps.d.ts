@@ -30,3 +30,4 @@ export interface DigitalDateClockPreviewProps {
     roundSeconds: boolean;
     showDate: boolean;
 }
+
