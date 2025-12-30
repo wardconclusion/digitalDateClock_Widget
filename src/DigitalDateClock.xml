@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <widget
-    id="conclusion.digitalclock.DigitalClock"
+    id="conclusion.digitaldateclock.DigitalDateClock"
     pluginWidget="true"
     needsEntityContext="false"
     offlineCapable="true"
@@ -9,7 +9,7 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.mendix.com/widget/1.0/ ../node_modules/mendix/custom_widget.xsd"
 >
-    <name>Digital Clock</name>
+    <name>Digital Date Clock</name>
     <description>Digital clock to show on a page</description>
     <icon />
     <properties>
@@ -22,6 +22,11 @@
                 <caption>Seconden afronden op interval</caption>
                 <description>Rond de seconden af naar het dichtstbijzijnde veelvoud van het update-interval.</description>
             </property>
+            <property key="showDate" type="boolean" required="true" defaultValue="false">
+                <caption>Datum weergeven</caption>
+                <description>Toon de datum in YYYY-MM-DD formaat voor de tijd.</description>
+            </property>
         </propertyGroup>
     </properties>
 </widget>
+

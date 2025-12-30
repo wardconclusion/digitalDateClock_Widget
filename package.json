@@ -1,6 +1,6 @@
 {
-  "name": "digitalclock",
-  "widgetName": "DigitalClock",
+  "name": "digitaldateclock",
+  "widgetName": "DigitalDateClock",
   "version": "1.0.0",
   "description": "Digital clock to show on a page",
   "copyright": "© Mendix Technology BV 2022. All rights reserved.",
@@ -26,7 +26,8 @@
   },
   "devDependencies": {
     "@mendix/pluggable-widgets-tools": "^10.15.0",
-    "@types/big.js": "^6.0.2"
+    "@types/big.js": "^6.0.2",
+    "baseline-browser-mapping": "^2.9.11"
   },
   "dependencies": {
     "classnames": "^2.2.6"

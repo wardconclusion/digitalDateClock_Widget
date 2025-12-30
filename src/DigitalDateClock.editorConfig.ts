@@ -1,4 +1,4 @@
-import { DigitalClockPreviewProps } from "../typings/DigitalClockProps";
+import { DigitalDateClockPreviewProps } from "../typings/DigitalDateClockProps";
 
 export type Platform = "web" | "desktop";
 
@@ -100,7 +100,7 @@ export type PreviewProps =
     | DatasourceProps;
 
 export function getProperties(
-    _values: DigitalClockPreviewProps,
+    _values: DigitalDateClockPreviewProps,
     defaultProperties: Properties /* , target: Platform*/
 ): Properties {
     // Do the values manipulation here to control the visibility of properties in Studio and Studio Pro conditionally.
@@ -112,7 +112,7 @@ export function getProperties(
     return defaultProperties;
 }
 
-// export function check(_values: DigitalClockPreviewProps): Problem[] {
+// export function check(_values: DigitalDateClockPreviewProps): Problem[] {
 //     const errors: Problem[] = [];
 //     // Add errors to the above array to throw errors in Studio and Studio Pro.
 //     /* Example
@@ -127,7 +127,7 @@ export function getProperties(
 //     return errors;
 // }
 
-// export function getPreview(values: DigitalClockPreviewProps, isDarkMode: boolean, version: number[]): PreviewProps {
+// export function getPreview(values: DigitalDateClockPreviewProps, isDarkMode: boolean, version: number[]): PreviewProps {
 //     // Customize your pluggable widget appearance for Studio Pro.
 //     return {
 //         type: "Container",
@@ -135,6 +135,7 @@ export function getProperties(
 //     }
 // }
 
-// export function getCustomCaption(values: DigitalClockPreviewProps, platform: Platform): string {
-//     return "DigitalClock";
+// export function getCustomCaption(values: DigitalDateClockPreviewProps, platform: Platform): string {
+//     return "DigitalDateClock";
 // }
+

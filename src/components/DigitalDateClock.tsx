@@ -1,7 +1,7 @@
 import { ReactElement, createElement, useEffect, useState } from "react";
 
 // Importeer de automatisch gegenereerde properties
-import { DigitalClockContainerProps } from "../../typings/DigitalClockProps";
+import { DigitalDateClockContainerProps } from "../../typings/DigitalDateClockProps";
 
 /**
  * Helper functie om een getal met een voorloopnul op te maken (bijv. 9 -> 09).
@@ -12,23 +12,35 @@ function formatNumber(num: number): string {
 
 /**
  * De hoofdcomponent van de digitale klok widget.
- * * We casten de props (DigitalClockContainerProps) naar een meer specifieke type
+ * * We casten de props (DigitalDateClockContainerProps) naar een meer specifieke type
  * om er zeker van te zijn dat de essentiële properties aanwezig zijn.
  */
-export function DigitalClockComponent(props: DigitalClockContainerProps): ReactElement {
+export function DigitalDateClockComponent(props: DigitalDateClockContainerProps): ReactElement {
     // We gebruiken destructuring en een type assertion om de essentiele props te garanderen
     // Dit is nodig omdat de gegenereerde typings soms alle custom props optioneel maken.
     const {
         updateIntervalMs,
         roundSeconds,
+        showDate = false,
         class: className,
         style
     } = props as {
         updateIntervalMs: number;
         roundSeconds: boolean;
+        showDate?: boolean;
         class?: string;
         style?: string;
     };
+
+    /**
+     * Helper functie om de datum te formatteren in YYYY-MM-DD formaat.
+     */
+    function formatDate(date: Date): string {
+        const jaar = date.getFullYear();
+        const maand = formatNumber(date.getMonth() + 1);
+        const dag = formatNumber(date.getDate());
+        return `${jaar}-${maand}-${dag}`;
+    }
 
     /**
      * FUNCTIE: Berekent de geformatteerde tijd, inclusief afrondingslogica.
@@ -56,7 +68,15 @@ export function DigitalClockComponent(props: DigitalClockContainerProps): ReactE
             finalSeconds = formatNumber(currentSeconds);
         }
 
-        return `${uren}:${minuten}:${finalSeconds}`;
+        const tijd = `${uren}:${minuten}:${finalSeconds}`;
+        
+        // Voeg de datum toe als showDate is ingeschakeld
+        if (showDate) {
+            const datum = formatDate(now);
+            return `${datum} ${tijd}`;
+        }
+        
+        return tijd;
     };
 
     // 1. STATE: Houdt de geformatteerde tijd bij
@@ -75,7 +95,7 @@ export function DigitalClockComponent(props: DigitalClockContainerProps): ReactE
         };
 
         // De effect moet opnieuw draaien als het interval of de afrondingsinstelling verandert
-    }, [updateIntervalMs, roundSeconds]); // Gebruik gedestructureerde props als dependencies
+    }, [updateIntervalMs, roundSeconds, showDate]); // Gebruik gedestructureerde props als dependencies
 
     // 3. RENDER: Toon de huidige tijd
     return createElement(
@@ -93,3 +113,4 @@ export function DigitalClockComponent(props: DigitalClockContainerProps): ReactE
 
 // OUDE, ONGEBRUIKTE FUNCTIE VERWIJDERD:
 // function formatTijd(date: Date): string { ... }
+
