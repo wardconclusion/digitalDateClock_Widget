@@ -14,6 +14,7 @@ export function DigitalDateClock(props: DigitalDateClockContainerProps): ReactEl
             style={props.style}
             roundSeconds={props.roundSeconds}
             showDate={props.showDate}
+            dateFormat={props.dateFormat}
         />
     );
 }

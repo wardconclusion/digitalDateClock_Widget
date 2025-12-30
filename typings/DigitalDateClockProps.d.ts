@@ -5,6 +5,8 @@
  */
 import { CSSProperties } from "react";
 
+export type DateFormatEnum = "YYYYMMDD" | "DDMMYYYY" | "MMDDYYYY" | "DDMMYYYYSLASH" | "MMDDYYYYSLASH" | "LONG" | "SHORTDAY";
+
 export interface DigitalDateClockContainerProps {
     name: string;
     class: string;
@@ -13,6 +15,7 @@ export interface DigitalDateClockContainerProps {
     updateIntervalMs: number;
     roundSeconds: boolean;
     showDate: boolean;
+    dateFormat: DateFormatEnum;
 }
 
 export interface DigitalDateClockPreviewProps {
@@ -29,5 +32,5 @@ export interface DigitalDateClockPreviewProps {
     updateIntervalMs: number | null;
     roundSeconds: boolean;
     showDate: boolean;
+    dateFormat: DateFormatEnum;
 }
-

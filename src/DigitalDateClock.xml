@@ -24,7 +24,20 @@
             </property>
             <property key="showDate" type="boolean" required="true" defaultValue="false">
                 <caption>Datum weergeven</caption>
-                <description>Toon de datum in YYYY-MM-DD formaat voor de tijd.</description>
+                <description>Toon de datum voor de tijd.</description>
+            </property>
+            <property key="dateFormat" type="enumeration" required="true" defaultValue="YYYYMMDD">
+                <caption>Datum formaat</caption>
+                <description>Kies het gewenste datumformaat.</description>
+                <enumerationValues>
+                    <enumerationValue key="YYYYMMDD">YYYY-MM-DD (2024-12-30)</enumerationValue>
+                    <enumerationValue key="DDMMYYYY">DD-MM-YYYY (30-12-2024)</enumerationValue>
+                    <enumerationValue key="MMDDYYYY">MM-DD-YYYY (12-30-2024)</enumerationValue>
+                    <enumerationValue key="DDMMYYYYSLASH">DD/MM/YYYY (30/12/2024)</enumerationValue>
+                    <enumerationValue key="MMDDYYYYSLASH">MM/DD/YYYY (12/30/2024)</enumerationValue>
+                    <enumerationValue key="LONG">Lange notatie (30 december 2024)</enumerationValue>
+                    <enumerationValue key="SHORTDAY">Korte dag (Ma 30-12-2024)</enumerationValue>
+                </enumerationValues>
             </property>
         </propertyGroup>
     </properties>

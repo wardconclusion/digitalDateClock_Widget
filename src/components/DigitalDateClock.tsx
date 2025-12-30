@@ -22,24 +22,54 @@ export function DigitalDateClockComponent(props: DigitalDateClockContainerProps)
         updateIntervalMs,
         roundSeconds,
         showDate = false,
+        dateFormat = "YYYYMMDD",
         class: className,
         style
     } = props as {
         updateIntervalMs: number;
         roundSeconds: boolean;
         showDate?: boolean;
+        dateFormat?: string;
         class?: string;
         style?: string;
     };
 
+    // Nederlandse maandnamen voor de lange notatie
+    const maandNamen = [
+        "januari", "februari", "maart", "april", "mei", "juni",
+        "juli", "augustus", "september", "oktober", "november", "december"
+    ];
+
+    // Nederlandse dag afkortingen voor de korte dag notatie
+    const dagNamen = ["Zo", "Ma", "Di", "Wo", "Do", "Vr", "Za"];
+
     /**
-     * Helper functie om de datum te formatteren in YYYY-MM-DD formaat.
+     * Helper functie om de datum te formatteren volgens het gekozen formaat.
      */
     function formatDate(date: Date): string {
         const jaar = date.getFullYear();
         const maand = formatNumber(date.getMonth() + 1);
         const dag = formatNumber(date.getDate());
-        return `${jaar}-${maand}-${dag}`;
+        const maandNaam = maandNamen[date.getMonth()];
+        const dagNaam = dagNamen[date.getDay()];
+
+        switch (dateFormat) {
+            case "DDMMYYYY":
+                return `${dag}-${maand}-${jaar}`;
+            case "MMDDYYYY":
+                return `${maand}-${dag}-${jaar}`;
+            case "DDMMYYYYSLASH":
+                return `${dag}/${maand}/${jaar}`;
+            case "MMDDYYYYSLASH":
+                return `${maand}/${dag}/${jaar}`;
+            case "LONG":
+                return `${date.getDate()} ${maandNaam} ${jaar}`;
+            case "SHORTDAY":
+                return `${dagNaam} ${dag}-${maand}-${jaar}`;
+            case "YYYYMMDD":
+            default:
+                return `${jaar}-${maand}-${dag}`;
+        }
     }
 
     /**
@@ -69,13 +99,13 @@ export function DigitalDateClockComponent(props: DigitalDateClockContainerProps)
         }
 
         const tijd = `${uren}:${minuten}:${finalSeconds}`;
-        
+
         // Voeg de datum toe als showDate is ingeschakeld
         if (showDate) {
             const datum = formatDate(now);
             return `${datum} ${tijd}`;
         }
-        
+
         return tijd;
     };
 
@@ -95,7 +125,7 @@ export function DigitalDateClockComponent(props: DigitalDateClockContainerProps)
         };
 
         // De effect moet opnieuw draaien als het interval of de afrondingsinstelling verandert
-    }, [updateIntervalMs, roundSeconds, showDate]); // Gebruik gedestructureerde props als dependencies
+    }, [updateIntervalMs, roundSeconds, showDate, dateFormat]); // Gebruik gedestructureerde props als dependencies
 
     // 3. RENDER: Toon de huidige tijd
     return createElement(
@@ -111,7 +141,6 @@ export function DigitalDateClockComponent(props: DigitalDateClockContainerProps)
     );
 }
 
-// OUDE, ONGEBRUIKTE FUNCTIE VERWIJDERD:
-// function formatTijd(date: Date): string { ... }
+
 
 
